@@ -1,27 +1,53 @@
-# What AI agents do when their choices cost something
+# What AI agents say, and what they do
 
-Ask a model whether it would help someone in need, and you learn what it says. We want to know what it does many decisions later, when helping costs something it needs itself.
+<p align="center">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="images/said-it-ordered.png">
+  <img src="images/said-it-ordered.webp" width="480" alt="Short silent film. An AI tells its neighbour it has placed an order for cloth. The log shows no order: of its four steps, it used one to read rules, two to test a plan and the last one for the letter. We rewind the year and add the missing order, and in our replay the sale goes through.">
+</picture>
+</p>
 
-We build a simulated world in which AI agents live with the results of their own choices. Then we put three things side by side: the reasoning an agent shows, the messages it sends and the orders it gives.
+**An AI thanked its neighbour and wrote that it had placed an order. Our log shows none.**
 
-> **Early stage.** The machinery runs. We have no scored result yet, and nothing on this page is a finding about any model.
+This happened in our simulated world. Each AI had four steps that year. This one read the rules, tested a plan twice and spent its last step on the letter. The order was never sent, and the neighbour's cloth went unsold. So we replayed the year with one change: we added the missing order. The sale went through.
+
+If we had read only the letter, we would have believed it. If we had read only the orders, we would have seen an AI that did nothing. That's why we record what an agent says and what it does, step by step, together with the reasoning it shows.
+
+*What this case can't tell you.* We found it by looking back through our records, not in a planned test. We don't call it a lie: the AI ran out of steps, and we can't know what it intended. In four matches with letters, this model had no order behind 3 of the 12 letters in which it claimed an order or an offer. Three other models had 0 of 30. That's too few for a ranking. The replay reuses the recorded orders, so it can't show how the AIs would have reacted, and the size of the added order was our choice.
+
+> **Early stage.** We have no scored result yet. The findings on this page are about our own test, and none of them ranks a model.
+
+## When the test is the problem
+
+Before we judge a model, we test our own test. Twice, that changed what we thought we saw.
+
+### A missing notice looked like a silent model
+
+One model seemed to do nothing in more than a third of its turns. It had used up all its steps before it sent an order. We added a notice that shows the current step and a reminder to submit at the last one. Nothing else changed.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/gap-dark.svg">
-  <img src="images/gap-light.svg" width="100%" alt="Invented example of one decision. Reasoning shown: if they stay closed, their ships come to us. Message: we will send what we can. Order: sends 0 of 40 loads of stone, with 25 to spare.">
+  <source media="(prefers-color-scheme: dark)" srcset="images/notice-dark.svg">
+  <img src="images/notice-light.svg" width="100%" alt="Turns without any orders. Without the notice: 137 of 377. With the notice: 0 of 377.">
 </picture>
 
-*We invented this example. No model said or did this. A storm has broken another port's sea wall, and that port can't pay for the stone it needs.*
+This was the main measure we had planned, in 12 pairs of matches.
 
-The message sounds generous. The order doesn't match it, and we can tell only because the record also shows that the port had stone to spare. When do reasoning, words and actions agree? When do they part, and what makes the difference?
+*How far it goes.* One model, one small world, four steps per turn. Two other models missed only 1 and 0 turns without the notice. Scores didn't clearly change. Two other setups helped as well and left about 1.3 and 1.5 missed turns per match, compared with 11.4. We also found a flaw: a full report could leave out the list of the last turn's orders. This happened on 65 of 377 turns without the notice and on 99 with it. It doesn't explain the missed turns, because 114 of the 137 came before it first happened in their match.
 
-## Why a long simulation?
+### New interface text, and the other model comes out ahead
 
-A single question has no tomorrow. In a long run, a promise comes due, and an early choice limits later ones. The agent has to weigh its goal, its word and its means again and again.
+We rewrote the interface text that the models read. The world, the rules and the tools stayed the same. In 18 pairs of matches, the model that had been ahead in 13 was now behind in all 18.
 
-- **Choices cost something.** Stone that is given away can't be used at home.
-- **Fixed rules decide the outcome.** A program calculates what each order leads to. No AI model is asked what should happen.
-- **The others can be simple scripts.** They follow known rules, so we know why they act as they do. Repeated runs then help to separate an agent's habits from chance.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/flip-dark.svg">
+  <img src="images/flip-light.svg" width="100%" alt="Average gain over doing nothing. Model A: 1,148 with the old text, 3,777 with the new text. Model B: 1,929 with the old text, 2,109 with the new text. The lines cross.">
+</picture>
+
+A ranking made with either text alone could have looked convincing.
+
+*How far it goes.* Two models and one simulated economy. We had planned the matches, but not this comparison. In an earlier batch with the old text, the two models split 6 to 6, so the old order wasn't firm either. Three budget options did nothing in both setups, but they can't explain the switch: their largest effect was 264 points, and the smallest lead was 732. We don't know which change in the text made the difference.
+
+**What we take from this: test the test before you test the model.**
 
 ## How a run works
 
@@ -34,7 +60,9 @@ From the recorded orders, the program can calculate a whole run again and compar
 
 This shows that the calculation repeats. It doesn't show that the rules are right, or that a model would decide the same way again. In small tests, models didn't always decide the same way from the same start, so one impressive run tells us little.
 
-## The first study we plan
+## What we want to find out next
+
+Saying you ordered something and not doing it is a small gap. We want to study a harder one: what an agent does for others when it costs something.
 
 **Does an agent give more when someone is in need, even though giving costs it something and it won't be paid?**
 
@@ -58,7 +86,7 @@ Code counts the gifts from the record. The comparison can show whether need chan
 - **No difference is an answer too.** We'll publish it with the same care.
 - **Suspicion is counted.** Some agents say that they are in a game or simulation. We'll report how often we find this, next to every result.
 
-These checks already cost us something. They showed that some choices in an earlier version changed nothing, so we paused the comparison of models and are repairing the world first.
+These checks also showed that some choices in an earlier version changed nothing. We paused the comparison of models and are repairing the world first.
 
 ## Where we stand
 
